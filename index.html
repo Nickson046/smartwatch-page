@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GRYX — The Smartwatch Redefined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">GRYX</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#related">Collection</a>
+    </div>
+    <button class="nav-cart-btn" id="cartToggle">
+      <span class="cart-icon">◈</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- CART POPUP -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty">
+        <p>Your cart is empty.</p>
+        <span>Add something beautiful.</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        Total: <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-checkout">Checkout</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-tag">New Release — 2026</div>
+      <h1 class="hero-title">
+        Time,<br/><em>Perfected.</em>
+      </h1>
+      <p class="hero-sub">
+        GRYX Series X. Crafted for those who demand elegance without compromise — a fusion of Swiss precision and silicon intelligence.
+      </p>
+
+      <!-- COLOR SELECTOR -->
+      <div class="selector-group">
+        <label>Finish</label>
+        <div class="color-options" id="colorOptions">
+          <button class="color-btn active" data-color="obsidian" data-label="Obsidian Black" style="background:#1a1a1a"></button>
+          <button class="color-btn" data-color="champagne" data-label="Champagne Gold" style="background:#c9a96e"></button>
+          <button class="color-btn" data-color="titanium" data-label="Titanium Silver" style="background:#9ba3ab"></button>
+          <button class="color-btn" data-color="midnight" data-label="Midnight Blue" style="background:#1b2a4a"></button>
+        </div>
+        <span class="selector-label" id="colorLabel">Obsidian Black</span>
+      </div>
+
+      <!-- SIZE SELECTOR -->
+      <div class="selector-group">
+        <label>Case Size</label>
+        <div class="size-options" id="sizeOptions">
+          <button class="size-btn active" data-size="40mm">40mm</button>
+          <button class="size-btn" data-size="44mm">44mm</button>
+          <button class="size-btn" data-size="48mm">48mm</button>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <div class="price-block">
+          <span class="price-old">$599</span>
+          <span class="price-now">$449</span>
+        </div>
+        <button class="btn-primary" id="addToCart">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- GALLERY -->
+      <div class="gallery">
+        <div class="gallery-main" id="galleryMain">
+          <div class="zoom-container" id="zoomContainer">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80"
+                 alt="GRYX Watch Main" id="mainImage" class="main-img"/>
+            <div class="zoom-lens" id="zoomLens"></div>
+            <div class="zoom-result" id="zoomResult"></div>
+          </div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs">
+          <div class="thumb active" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&q=60" alt="View 1"/>
+          </div>
+          <div class="thumb" data-src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&q=80">
+            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=150&q=60" alt="View 2"/>
+          </div>
+          <div class="thumb" data-src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=700&q=80">
+            <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=150&q=60" alt="View 3"/>
+          </div>
+          <div class="thumb" data-src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=700&q=80">
+            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=150&q=60" alt="View 4"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES & SPECS -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2>Features & Specifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">◉</div>
+        <h4>Always-On AMOLED</h4>
+        <p>2000 nit peak brightness, 60Hz adaptive refresh rate. Crystal clarity in any light.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h4>18-Day Battery</h4>
+        <p>Revolutionary micro-cell tech extends battery life beyond any competitor.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h4>Health Suite Pro</h4>
+        <p>ECG, SpO2, stress index, skin temp, and VO2 Max — medical-grade precision.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⬡</div>
+        <h4>Sapphire Crystal Glass</h4>
+        <p>Scratch-resistant sapphire display glass. 100M water resistance. Built forever.</p>
+      </div>
+    </div>
+    <div class="specs-table">
+      <div class="spec-row"><span>Display</span><span>1.85" AMOLED, 476 PPI</span></div>
+      <div class="spec-row"><span>Processor</span><span>GRYX X1 Dual-Core</span></div>
+      <div class="spec-row"><span>Storage</span><span>32GB onboard</span></div>
+      <div class="spec-row"><span>Sensors</span><span>GPS, Gyro, Barometer, ECG</span></div>
+      <div class="spec-row"><span>Connectivity</span><span>BT 5.3, Wi-Fi 6, NFC, LTE</span></div>
+      <div class="spec-row"><span>Water Resistance</span><span>10 ATM (100 meters)</span></div>
+      <div class="spec-row"><span>Weight</span><span>38g (without strap)</span></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2>What They're Saying</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've owned every luxury watch on the market. GRYX is the only one I reach for every morning. It's not a watch — it's a statement."</p>
+        <div class="review-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <strong>James M.</strong>
+            <span>Verified Buyer · New York</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card review-card--featured">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The battery life is genuinely shocking. Eighteen days is not a gimmick. I travel weekly and haven't thought about charging in weeks."</p>
+        <div class="review-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <strong>Sophia K.</strong>
+            <span>Verified Buyer · London</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My cardiologist was impressed by the ECG accuracy. This is the first wearable I've used that I actually trust with my health data."</p>
+        <div class="review-author">
+          <div class="author-avatar">DR</div>
+          <div>
+            <strong>David R.</strong>
+            <span>Verified Buyer · Toronto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="related" id="related">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2>The GRYX Collection</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="related-grid">
+      <div class="related-card">
+        <div class="related-img-wrap">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80" alt="GRYX Sport"/>
+        </div>
+        <h4>GRYX Sport</h4>
+        <p>Built for the relentless athlete.</p>
+        <div class="related-price">$349</div>
+        <button class="btn-secondary related-add" data-name="GRYX Sport" data-price="349">Add to Cart</button>
+      </div>
+      <div class="related-card">
+        <div class="related-img-wrap">
+          <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=500&q=80" alt="GRYX Classic"/>
+        </div>
+        <h4>GRYX Classic</h4>
+        <p>Timeless form, modern function.</p>
+        <div class="related-price">$299</div>
+        <button class="btn-secondary related-add" data-name="GRYX Classic" data-price="299">Add to Cart</button>
+      </div>
+      <div class="related-card">
+        <div class="related-img-wrap">
+          <img src="https://images.unsplash.com/photo-1617043786394-f977fa12eddf?w=500&q=80" alt="GRYX Ultra"/>
+        </div>
+        <h4>GRYX Ultra</h4>
+        <p>Expedition-grade. Zero limits.</p>
+        <div class="related-price">$699</div>
+        <button class="btn-secondary related-add" data-name="GRYX Ultra" data-price="699">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">GRYX</div>
+    <p>© 2026 GRYX Timepieces. Crafted with obsession.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
